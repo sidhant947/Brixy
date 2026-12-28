@@ -248,14 +248,16 @@ class LevelGenerator {
     Random rng,
   ) {
     final sides = List<ExitSide>.from(ExitSide.values)..shuffle(rng);
-    final used = <ExitSide, List<bool>>{
-      for (final s in ExitSide.values) s: List<bool>.filled(size, false),
+    final usedByAxis = <bool, List<bool>>{
+      true: List<bool>.filled(size, false),
+      false: List<bool>.filled(size, false),
     };
     final exits = <ExitGate>[];
 
     for (var i = 0; i < colors.length; i++) {
       final side = sides[i % sides.length];
-      final slots = used[side]!;
+      final isHorizontalEdge = side == ExitSide.top || side == ExitSide.bottom;
+      final slots = usedByAxis[isHorizontalEdge]!;
       const len = 1;
       final candidates = <int>[];
       for (var s = 0; s <= size - len; s++) {
